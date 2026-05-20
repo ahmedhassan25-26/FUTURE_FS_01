@@ -98,16 +98,19 @@ downloadBtns.forEach(btn => {
 // ===== Contact Form Submission Handler =====
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         
         // Get form data
         const fullName = contactForm.querySelector('input[placeholder="Full Name"]')?.value || '';
         const email = contactForm.querySelector('input[placeholder="Email Address"]')?.value || '';
+        const phone = contactForm.querySelector('input[placeholder="Phone Number"]')?.value || '';
+        const subject = contactForm.querySelector('input[placeholder="Subject"]')?.value || '';
+        const message = contactForm.querySelector('textarea[placeholder="Your Message..."]')?.value || '';
         
         // Simple validation
-        if (!fullName.trim() || !email.trim()) {
-            alert('⚠️ Please fill in your name and email address.');
+        if (!fullName.trim() || !email.trim() || !message.trim()) {
+            alert('⚠️ Please fill in all required fields: Full Name, Email, and Message.');
             return;
         }
         
@@ -116,11 +119,50 @@ if (contactForm) {
             return;
         }
         
-        // Success message
-        alert(`✨ Thank you ${fullName}! Your message has been sent successfully.\n\nI will get back to you within 24 hours.`);
+        // Show loading state
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn.innerText;
+        submitBtn.innerText = '⏳ Sending...';
+        submitBtn.disabled = true;
         
-        // Reset form
-        contactForm.reset();
+        try {
+            // Send to backend
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    fullName: fullName.trim(),
+                    email: email.trim(),
+                    phone: phone.trim(),
+                    subject: subject.trim(),
+                    message: message.trim()
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                alert(`✨ ${data.message}`);
+                contactForm.reset();
+                submitBtn.innerText = '✓ Message Sent!';
+                setTimeout(() => {
+                    submitBtn.innerText = originalBtnText;
+                    submitBtn.disabled = false;
+                }, 3000);
+            } else {
+                alert(`❌ Error: ${data.message}`);
+                submitBtn.innerText = originalBtnText;
+                submitBtn.disabled = false;
+            }
+        } catch (error) {
+            console.error('Error sending form:', error);
+            // Fallback if server is not running
+            alert('⚠️ Unable to connect to server. Is it running? (npm run dev)\n\nError: ' + error.message);
+            submitBtn.innerText = originalBtnText;
+            submitBtn.disabled = false;
+        }
     });
 }
 
