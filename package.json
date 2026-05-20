@@ -1,0 +1,30 @@
+{
+  "name": "ahmed-jinay-portfolio",
+  "version": "1.0.0",
+  "description": "Professional Full Stack Developer Portfolio Website",
+  "author": {
+    "name": "Ahmed Jinay",
+    "email": "ahmed@example.com",
+    "url": "https://ahmed-jinay.com"
+  },
+  "keywords": [
+    "portfolio",
+    "developer",
+    "full-stack",
+    "react",
+    "node.js",
+    "web-development"
+  ],
+  "homepage": "https://ahmed-jinay.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ahmedjinaay/portfolio.git"
+  },
+  "license": "MIT",
+  "scripts": {
+    "start": "open index.html",
+    "dev": "python -m http.server 8000"
+  },
+  "devDependencies": {},
+  "dependencies": {}
+}
