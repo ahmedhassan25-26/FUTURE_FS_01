@@ -168,7 +168,7 @@ Follow these steps to run the project locally:
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone <https://github.com/ahmedhassan25-26/Future_FS_01>
 ```
 
 ### 2. Navigate to the Project Directory
